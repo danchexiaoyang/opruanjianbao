@@ -41,8 +41,19 @@ LUCI_DEPENDS:= \
 	+php8-mod-xml \
 	+php8-mod-zip \
 	+php8-pecl-imagick \
-	+php8-pecl-redis \
+	+php8-pecl-redis
+
+define Package/luci-app-kodexplorer/postinst
+#!/bin/sh
+[ -n "$${IPKG_INSTROOT}" ] || {
+	chmod 755 /etc/init.d/kodexplorer 
+	chmod 755 /etc/uci-defaults/luci-kodexplorer 
+	/etc/init.d/kodexplorer enable 
+}
+exit 0
+endef
 
 include $(TOPDIR)/feeds/luci/luci.mk  
+
 
 $(eval $(call BuildPackage,luci-app-kodexplorer))
