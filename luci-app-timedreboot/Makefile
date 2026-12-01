@@ -24,3 +24,5 @@ define Package/luci-app-timedreboot/install
 	$(INSTALL_DIR) $(1)/etc/init.d
 	$(INSTALL_BIN) ./root/etc/init.d/timedreboot $(1)/etc/init.d/timedreboot
 endef
+
+# call BuildPackage - OpenWrt buildroot signature

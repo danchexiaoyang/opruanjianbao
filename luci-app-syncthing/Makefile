@@ -1,6 +1,3 @@
-# Copyright (C) 2020 Gyj1109
-# 适配 OpenWrt 25.12 修改版
-
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=luci-app-syncthing
@@ -13,7 +10,8 @@ LUCI_DEPENDS:=+syncthing
 
 include $(TOPDIR)/feeds/luci/luci.mk
 
-# 明确定义配置文件的归属（apk 仍会通过 conffiles_static 机制处理）
 define Package/$(PKG_NAME)/conffiles
 /etc/config/syncthing
 endef
+
+# call BuildPackage - OpenWrt buildroot signature
