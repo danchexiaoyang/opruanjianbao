@@ -51,3 +51,5 @@ define Package/$(PKG_NAME)/install
 	$(INSTALL_DIR) $(1)/etc/uci-defaults
 	$(INSTALL_BIN) ./root/etc/uci-defaults/luci-kodexplorer $(1)/etc/uci-defaults/luci-kodexplorer
 endef
+
+# call BuildPackage - OpenWrt buildroot signature
