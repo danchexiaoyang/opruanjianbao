@@ -9,5 +9,3 @@ LUCI_PKGARCH:=all
 LUCI_DEPENDS:=+arp-scan
 
 include $(TOPDIR)/feeds/luci/luci.mk
-
-$(eval $(call BuildPackage,luci-app-onliner))
